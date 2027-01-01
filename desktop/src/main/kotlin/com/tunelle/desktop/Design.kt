@@ -108,7 +108,7 @@ internal fun CollectionHero(
     extra: @Composable () -> Unit = {},
 ) {
     val colour = coverAccent(coverUrl)
-    val shape: Shape = if (round) CircleShape else RoundedCornerShape(14.dp)
+    val shape: Shape = if (round) CircleShape else com.tunelle.ui.theme.coverShape(RoundedCornerShape(14.dp))
     Box(Modifier.fillMaxWidth()) {
         // The cover itself, huge and softly blurred, behind the head, fading out into the page's accent wash.
         Box(
@@ -263,7 +263,7 @@ internal fun TrackRow(i: Int, song: Song, songs: List<Song>, onRemove: ((Song) -
                 else -> Text("${i + 1}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Cover(song.thumbnailUrl, 44.dp, RoundedCornerShape(8.dp))
+        Cover(song.thumbnailUrl, 44.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(8.dp)))
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(
                 song.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -278,7 +278,7 @@ internal fun TrackRow(i: Int, song: Song, songs: List<Song>, onRemove: ((Song) -
             }
             LikeButton(isLiked, { Library.setLiked(song, !isLiked) }, size = 20.dp)
         }
-        Text(song.durationText.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(52.dp).padding(start = 10.dp))
+        Text(song.durationText.orEmpty(), style = timeStyle(MaterialTheme.typography.labelMedium), maxLines = 1, softWrap = false, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(66.dp).padding(start = 10.dp))
         if (onRemove != null) {
             Box(Modifier.graphicsLayer { alpha = tools }) { HoverIcon(Icons.Rounded.Close, "Remove", size = 30.dp, iconSize = 17.dp) { onRemove(song) } }
         } else {

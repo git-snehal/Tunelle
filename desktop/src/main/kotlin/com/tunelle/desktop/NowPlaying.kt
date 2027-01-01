@@ -96,6 +96,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.asSkiaBitmap
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.tunelle.ui.theme.coverShape
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -371,7 +372,7 @@ private fun BigCover(song: Song, playing: Boolean) {
             transitionSpec = { (fadeIn(tween(320)) + scaleIn(tween(420, easing = FastOutSlowInEasing), 0.94f)) togetherWith (fadeOut(tween(200)) + scaleOut(tween(300), 1.03f)) },
             label = "cover",
         ) { _ ->
-            val shape = RoundedCornerShape(24.dp)
+            val shape = coverShape(RoundedCornerShape(24.dp))
             Artwork(
                 song.thumbnailUrl,
                 Modifier.size(side).aspectRatio(1f).graphicsLayer { scaleX = scale; scaleY = scale }
@@ -418,10 +419,10 @@ private fun PlayerFoot(song: Song, showLyrics: Boolean, onLyrics: (() -> Unit)?)
         }
         SeekBar(progress, Modifier.padding(top = 14.dp))
         Box(Modifier.fillMaxWidth()) {
-            Text(Time.format(progress.positionMs), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.CenterStart))
+            Text(Time.format(progress.positionMs), style = timeStyle(MaterialTheme.typography.labelMedium), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.CenterStart))
             QualityLabel(quality, Modifier.align(Alignment.Center))
             Text(
-                "-" + Time.format((progress.durationMs - progress.positionMs).coerceAtLeast(0)), style = MaterialTheme.typography.labelMedium,
+                "-" + Time.format((progress.durationMs - progress.positionMs).coerceAtLeast(0)), style = timeStyle(MaterialTheme.typography.labelMedium),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.align(Alignment.CenterEnd),
             )
         }

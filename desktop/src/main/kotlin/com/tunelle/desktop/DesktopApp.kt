@@ -151,6 +151,7 @@ import com.tunelle.ui.PageMotion
 import com.tunelle.ui.components.glass
 import com.tunelle.ui.components.pressable
 import com.tunelle.ui.theme.TunelleIcons
+import com.tunelle.ui.theme.coverShape
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -466,7 +467,7 @@ private fun TopResult(found: List<Song>) {
                     .clickable(interactionSource = hover, indication = null) { Player.playAll(found, 0) }.padding(20.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Cover(top.thumbnailUrl, 104.dp, RoundedCornerShape(12.dp), Modifier.shadow(16.dp, RoundedCornerShape(12.dp)))
+                    Cover(top.thumbnailUrl, 104.dp, coverShape(RoundedCornerShape(12.dp)), Modifier.shadow(16.dp, coverShape(RoundedCornerShape(12.dp))))
                     Text(top.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(top.artist, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -494,12 +495,12 @@ private fun TopResult(found: List<Song>) {
                     Modifier.fillMaxWidth().hoverWash(h, RoundedCornerShape(10.dp)).clickable(interactionSource = h, indication = null) { Player.playAll(found, i + 1) }.padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Cover(s.thumbnailUrl, 44.dp, RoundedCornerShape(8.dp))
+                    Cover(s.thumbnailUrl, 44.dp, coverShape(RoundedCornerShape(8.dp)))
                     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                         Text(s.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(s.artist, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Text(s.durationText.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(s.durationText.orEmpty(), style = timeStyle(MaterialTheme.typography.labelMedium), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -625,7 +626,7 @@ internal fun CollectionPage(item: ShelfItem) {
     }
     CollectionLayout(item.title, item.thumbnailUrl, songs, failed) {
         CollectionHero(
-            cover = { m -> Cover(item.thumbnailUrl, 228.dp, RoundedCornerShape(14.dp), m) },
+            cover = { m -> Cover(item.thumbnailUrl, 228.dp, coverShape(RoundedCornerShape(14.dp)), m) },
             coverUrl = item.thumbnailUrl, kind = kind, title = item.title,
             subtitle = item.subtitle.split(" • ").filter { it !in setOf("Album", "Single", "EP", "Playlist") }.joinToString(" • "),
             songs = songs,
@@ -657,7 +658,7 @@ internal fun SongList(songs: List<Song>, current: Int = -1, onRemove: ((Song) ->
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Cover(song.thumbnailUrl, 52.dp, MaterialTheme.shapes.small)
+                    Cover(song.thumbnailUrl, 52.dp, coverShape(MaterialTheme.shapes.small))
                     androidx.compose.animation.AnimatedVisibility(isCurrent, enter = fadeIn(Motion.fade()), exit = fadeOut(Motion.fade())) {
                         Box(Modifier.size(52.dp).clip(MaterialTheme.shapes.small).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                             PlayingBars(playingNow)
@@ -704,7 +705,7 @@ internal fun Card(item: ShelfItem, onClick: () -> Unit) {
     val hovered by hover.collectIsHoveredAsState()
     val zoom by animateFloatAsState(if (hovered) 1.07f else 1f, tween(420, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)), label = "card zoom")
     val shade by animateFloatAsState(if (hovered) 1f else 0f, tween(220), label = "card shade")
-    val shape = if (round) CircleShape else RoundedCornerShape(12.dp)
+    val shape = if (round) CircleShape else coverShape(RoundedCornerShape(12.dp))
     Column(
         Modifier.width(172.dp).hoverable(hover).clickable(interactionSource = hover, indication = null, onClick = onClick).padding(bottom = 4.dp),
     ) {

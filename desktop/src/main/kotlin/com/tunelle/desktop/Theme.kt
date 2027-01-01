@@ -272,6 +272,15 @@ private val Geist by lazy { variableFont("Geist", "geist_variable.ttf", listOf(4
 /** Space Grotesk, the Vivid look's typeface (SIL Open Font License; see third_party/space-grotesk). */
 private val SpaceGrotesk by lazy { variableFont("SpaceGrotesk", "space_grotesk_variable.ttf", listOf(400, 500, 600, 700)) }
 
+/** Doto, the dot-matrix face of the Signal look's numbers (SIL Open Font License; see third_party/doto), heavy so the dots read. */
+private val DotMatrix by lazy { variableFont("Doto", "doto_variable.ttf", listOf(900)) }
+
+/** [style] for a song's time: like a dot-matrix display in the Signal look, as on the phone, and as it was in the rest. */
+@Composable
+internal fun timeStyle(style: TextStyle): TextStyle =
+    if (!LocalDotTitles.current) style.copy(fontFeatureSettings = "tnum")
+    else style.copy(fontFamily = DotMatrix, fontWeight = FontWeight.Black, fontSize = style.fontSize * 1.2f, letterSpacing = 0.5.sp)
+
 private val base = Typography()
 
 private fun TextStyle.outfit(weight: FontWeight? = null, spacing: Float? = null) =

@@ -256,7 +256,7 @@ internal fun SongGrid(title: String, songs: List<Song>, rows: Int = 4) {
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Cover(song.thumbnailUrl, 48.dp, RoundedCornerShape(8.dp))
+                    Cover(song.thumbnailUrl, 48.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(8.dp)))
                     Column(Modifier.weight(1f).padding(start = 12.dp)) {
                         Text(
                             song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium,
@@ -291,7 +291,7 @@ private fun JumpBackIn(song: Song, recent: List<Song>) {
         SoftBackdrop(song.thumbnailUrl, Modifier.fillMaxSize())
         Box(Modifier.matchParentSize().background(Brush.horizontalGradient(0f to Color.Black.copy(alpha = 0.55f), 0.6f to accent.copy(alpha = 0.25f), 1f to Color.Black.copy(alpha = 0.15f))))
         Row(Modifier.fillMaxSize().padding(28.dp), verticalAlignment = Alignment.CenterVertically) {
-            cover?.let { Cover(song.thumbnailUrl, it, RoundedCornerShape(16.dp), Modifier.shadow(28.dp, RoundedCornerShape(16.dp))) }
+            cover?.let { Cover(song.thumbnailUrl, it, com.tunelle.ui.theme.coverShape(RoundedCornerShape(16.dp)), Modifier.shadow(28.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(16.dp)))) }
             Column(Modifier.padding(start = if (cover != null) 28.dp else 0.dp).weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("JUMP BACK IN", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.75f), letterSpacing = 1.2.sp, maxLines = 1, softWrap = false)
                 Text(song.title, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -582,7 +582,7 @@ private fun YearCard(summary: Wrapped.Summary) {
             if (top != null) {
                 Column(Modifier.padding(start = 20.dp).width(150.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.clip(RoundedCornerShape(14.dp)).clickable { top.song?.let { Player.playAll(listOf(it), 0) } }) {
-                        Cover(top.thumbnailUrl, 150.dp, RoundedCornerShape(14.dp))
+                        Cover(top.thumbnailUrl, 150.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(14.dp)))
                     }
                     Text(top.title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))
                     Text("Played ${top.plays} times", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall)
@@ -635,7 +635,7 @@ private fun RankRow(rank: Int, entry: Wrapped.Entry, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("$rank", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(32.dp))
-        Cover(entry.thumbnailUrl, 48.dp, RoundedCornerShape(8.dp))
+        Cover(entry.thumbnailUrl, 48.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(8.dp)))
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(entry.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(entry.subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -653,7 +653,7 @@ private fun SongLine(song: Song, onClick: () -> Unit) {
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Cover(song.thumbnailUrl, 48.dp, RoundedCornerShape(8.dp))
+        Cover(song.thumbnailUrl, 48.dp, com.tunelle.ui.theme.coverShape(RoundedCornerShape(8.dp)))
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
