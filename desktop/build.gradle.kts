@@ -92,6 +92,8 @@ val sharedFromApp = listOf(
     // The Echo mark and its ember accent, and Tunelle's own icons for the main places.
     "com/tunelle/ui/components/LogoMark.kt",
     "com/tunelle/ui/theme/TunelleIcons.kt",
+    // The arch covers take in the Signal look.
+    "com/tunelle/ui/theme/ArchShape.kt",
     // Text and Icon as the shared files call them, translated through Tr (a desktop stand-in in src/shim).
     "com/tunelle/ui/theme/AppText.kt",
 )
@@ -152,7 +154,7 @@ sourceSets {
 // The phone's typefaces, from where the phone keeps them, beside the desktop's own Outfit.
 tasks.processResources {
     from(rootProject.file("app/src/main/res/font")) {
-        include("geist_variable.ttf", "space_grotesk_variable.ttf")
+        include("geist_variable.ttf", "space_grotesk_variable.ttf", "doto_variable.ttf")
         into("font")
     }
 }

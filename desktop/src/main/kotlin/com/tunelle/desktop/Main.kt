@@ -18,6 +18,8 @@ internal val appContext by lazy { android.content.Context(File(System.getPropert
 
 fun main(args: Array<String>) {
     if ("--self-check" in args) return selfCheck()
+    // Already open? Then this start only brings that window forward.
+    if (!SingleInstance(File(System.getProperty("user.home"), ".tunelle/instance")).claim { SingleInstance.showWindow() }) return
     // The shared settings and music server, as the phone starts them.
     AppSettings.init(appContext)
     Subsonic.init(appContext)
@@ -51,6 +53,16 @@ fun main(args: Array<String>) {
                 // The handle exists once the window is on screen.
                 repeat(20) {
                     if (window.isDisplayable && window.windowHandle != 0L && WindowsFrame.install(window.windowHandle)) return@LaunchedEffect
+                    kotlinx.coroutines.delay(100)
+                }
+            }
+            // What's playing, for Windows' own controls: media keys, the volume flyout, a Dynamic Island.
+            if (WindowsFrame.isWindows) androidx.compose.runtime.LaunchedEffect(Unit) {
+                repeat(50) {
+                    if (window.isDisplayable && window.windowHandle != 0L) {
+                        MediaControls.start(window.windowHandle)
+                        return@LaunchedEffect
+                    }
                     kotlinx.coroutines.delay(100)
                 }
             }

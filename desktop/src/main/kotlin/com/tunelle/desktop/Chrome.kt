@@ -86,6 +86,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.foundation.lazy.items
 import com.tunelle.ui.components.glass
+import com.tunelle.ui.theme.coverShape
 import com.tunelle.data.innertube.Innertube
 import com.tunelle.data.innertube.InnertubeParser
 import com.tunelle.data.lyrics.Lyrics
@@ -337,7 +338,7 @@ private fun NowBox(song: Song?, onOpenPlayer: () -> Unit, modifier: Modifier) {
         val progress = rememberProgress(song)
         Row(Modifier.fillMaxSize().padding(start = 5.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             AnimatedContent(song.thumbnailUrl, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(160)) }, label = "bar cover") { url ->
-                Artwork(url, Modifier.size(36.dp), RoundedCornerShape(7.dp))
+                Artwork(url, Modifier.size(36.dp), coverShape(RoundedCornerShape(7.dp)))
             }
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Text(song.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -348,7 +349,7 @@ private fun NowBox(song: Song?, onOpenPlayer: () -> Unit, modifier: Modifier) {
             }
             if (timed) Text(
                 "${Time.format(progress.positionMs)} / ${Time.format(progress.durationMs)}",
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = timeStyle(MaterialTheme.typography.labelSmall), color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         SeekLine(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp))
@@ -425,7 +426,7 @@ private fun NowPlayingCards(song: Song, queue: List<Song>, index: Int, onLyrics:
                             .padding(horizontal = 14.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Artwork(s.thumbnailUrl, Modifier.size(40.dp), RoundedCornerShape(6.dp))
+                        Artwork(s.thumbnailUrl, Modifier.size(40.dp), coverShape(RoundedCornerShape(6.dp)))
                         Column(Modifier.padding(start = 10.dp)) {
                             Text(s.title, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(s.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)

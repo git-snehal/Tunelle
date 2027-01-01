@@ -262,6 +262,8 @@ internal object WindowsFrame {
         fun GetMonitorInfoW(monitor: Pointer, info: IntArray): Boolean
         fun GetAsyncKeyState(key: Int): Short
         fun ReleaseCapture(): Boolean
+        fun SetForegroundWindow(hWnd: Pointer): Boolean
+        fun AllowSetForegroundWindow(processId: Int): Boolean
         fun GetCursorPos(point: IntArray): Boolean
         fun ScreenToClient(hWnd: Pointer, point: IntArray): Boolean
     }
