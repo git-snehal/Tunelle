@@ -81,11 +81,8 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.foundation.lazy.items
 import com.tunelle.ui.components.glass
@@ -97,6 +94,7 @@ import com.tunelle.data.model.ArtistPage
 import com.tunelle.data.model.ShelfItem
 import com.tunelle.data.model.Song
 import com.tunelle.data.settings.AppSettings
+import com.tunelle.data.settings.effective
 import kotlinx.coroutines.delay
 
 /** How wide the sidebar is (folded to icons on a narrow window), and the column on the right. */
@@ -119,7 +117,7 @@ private val CAPTION_HEIGHT = 40.dp
 @Composable
 internal fun railAccent(): Color {
     val theme by AppSettings.theme.collectAsState()
-    return Color(theme.seedColor)
+    return Color(theme.effective().seedColor)
 }
 
 // ---- The sidebar -------------------------------------------------------------
@@ -150,7 +148,7 @@ internal fun Sidebar(selected: Any?, folded: Boolean, onPick: (Any) -> Unit) {
                 }
             }
             if (folded) {
-                SideRow(Icons.Rounded.Search, "Search", selected == Tab.SEARCH, folded) { onPick(Tab.SEARCH) }
+                SideRow(Tab.SEARCH.iconFor(selected), "Search", selected == Tab.SEARCH, folded) { onPick(Tab.SEARCH) }
             } else {
                 // A box that looks like a field and opens Search, where the typing happens.
                 val hover = remember { MutableInteractionSource() }
@@ -169,10 +167,10 @@ internal fun Sidebar(selected: Any?, folded: Boolean, onPick: (Any) -> Unit) {
                 }
             }
             Spacer(Modifier.height(12.dp))
-            SideRow(Icons.Rounded.Home, "Home", selected == Tab.HOME, folded) { onPick(Tab.HOME) }
-            SideRow(Icons.Rounded.Explore, "Explore", selected == Tab.NEW, folded) { onPick(Tab.NEW) }
-            SideRow(Icons.Rounded.LibraryMusic, "Library", selected == Tab.LIBRARY, folded) { onPick(Tab.LIBRARY) }
-            if (!folded) SideRow(Icons.Rounded.Search, "Search", selected == Tab.SEARCH, folded) { onPick(Tab.SEARCH) }
+            SideRow(Tab.HOME.iconFor(selected), "Home", selected == Tab.HOME, folded) { onPick(Tab.HOME) }
+            SideRow(Tab.NEW.iconFor(selected), "Explore", selected == Tab.NEW, folded) { onPick(Tab.NEW) }
+            SideRow(Tab.LIBRARY.iconFor(selected), "Library", selected == Tab.LIBRARY, folded) { onPick(Tab.LIBRARY) }
+            if (!folded) SideRow(Tab.SEARCH.iconFor(selected), "Search", selected == Tab.SEARCH, folded) { onPick(Tab.SEARCH) }
             HorizontalDivider(color = divider, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
             SideRow(Icons.Rounded.History, "History", selected == Shelf.RECENT, folded) { onPick(Shelf.RECENT) }
             SideRow(Icons.Rounded.Favorite, "Liked songs", selected == Shelf.LIKED, folded) { onPick(Shelf.LIKED) }

@@ -96,6 +96,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tunelle.data.model.Song
 import com.tunelle.data.settings.AppSettings
+import com.tunelle.data.settings.effective
 import com.tunelle.data.subsonic.Subsonic
 
 /** The column beside the page: the song's lyrics, or what plays next. */
@@ -230,7 +231,7 @@ internal fun WindowBackdrop(cover: String?, clear: Boolean = false) {
     val theme by AppSettings.theme.collectAsState()
     val ui by AppSettings.ui.collectAsState()
     // "Colour from artwork" off: the window stays plain grey.
-    if (!theme.colorFromArtwork) return
+    if (!theme.effective().colorFromArtwork) return
     val page = MaterialTheme.colorScheme.background
     val seed = rememberCoverColor(cover, page)
     // Over Windows' material the wash fades out to nothing, leaving the material below it.
