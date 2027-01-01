@@ -359,20 +359,11 @@ private fun MixCircles(covers: List<String>) {
     }
 }
 
-/** Moods and genres as coloured tiles, two rows that scroll sideways. */
+/** Moods and genres as tiles with a cover each, two rows that scroll sideways. */
 @Composable
 private fun MoodTiles(moods: List<MoodGenre>, onOpen: (MoodGenre) -> Unit) {
-    val palette = listOf(0xFF2E7D32, 0xFF1565C0, 0xFF6A1B9A, 0xFFC62828, 0xFFEF6C00, 0xFF00838F, 0xFFAD1457, 0xFF4E342E, 0xFF283593, 0xFF9E9D24)
-    HGrid(2, 176.dp, spacing = 12.dp, rowSpacing = 12.dp) {
-        items(moods, key = { it.title }) { m ->
-            val hover = remember { MutableInteractionSource() }
-            val colour = Color(palette[(m.title.hashCode() and 0x7fffffff) % palette.size])
-            Box(
-                Modifier.width(200.dp).height(82.dp).hoverLift(hover, 1.03f).clip(RoundedCornerShape(12.dp))
-                    .background(Brush.linearGradient(listOf(colour, lerpColor(colour, Color.Black, 0.35f))))
-                    .clickable(interactionSource = hover, indication = null) { onOpen(m) }.padding(14.dp),
-            ) { Text(m.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2) }
-        }
+    HGrid(2, 220.dp, spacing = 12.dp, rowSpacing = 12.dp) {
+        items(moods, key = { it.title }) { m -> MoodTile(m, Modifier.width(200.dp).height(104.dp)) { onOpen(m) } }
     }
 }
 

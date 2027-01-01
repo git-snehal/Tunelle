@@ -507,23 +507,14 @@ private fun TopResult(found: List<Song>) {
     }
 }
 
-/** Every mood and genre as a coloured tile, in a grid that fills the width. */
+/** Every mood and genre as a tile with its cover, in a grid that fills the width. */
 @Composable
 private fun BrowseTiles(moods: List<com.tunelle.data.model.MoodGenre>, onOpen: (com.tunelle.data.model.MoodGenre) -> Unit) {
-    val palette = listOf(0xFF2E7D32, 0xFF1565C0, 0xFF6A1B9A, 0xFFC62828, 0xFFEF6C00, 0xFF00838F, 0xFFAD1457, 0xFF4E342E, 0xFF283593, 0xFF9E9D24)
     androidx.compose.foundation.layout.FlowRow(
         Modifier.padding(horizontal = GUTTER).fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        moods.forEach { m ->
-            val hover = remember { MutableInteractionSource() }
-            val colour = Color(palette[(m.title.hashCode() and 0x7fffffff) % palette.size])
-            Box(
-                Modifier.width(210.dp).height(110.dp).hoverLift(hover, 1.03f).clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(colour, androidx.compose.ui.graphics.lerp(colour, Color.Black, 0.4f))))
-                    .clickable(interactionSource = hover, indication = null) { onOpen(m) }.padding(16.dp),
-            ) { Text(m.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2) }
-        }
+        moods.forEach { m -> MoodTile(m, Modifier.width(210.dp).height(120.dp)) { onOpen(m) } }
     }
 }
 
