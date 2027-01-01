@@ -89,6 +89,9 @@ val sharedFromApp = listOf(
     "com/tunelle/ui/player/PlayerIcons.kt",
     "com/tunelle/ui/components/FocusRing.kt",
     "com/tunelle/ui/components/Motion.kt",
+    // The Echo mark and its ember accent, and Tunelle's own icons for the main places.
+    "com/tunelle/ui/components/LogoMark.kt",
+    "com/tunelle/ui/theme/TunelleIcons.kt",
     // Text and Icon as the shared files call them, translated through Tr (a desktop stand-in in src/shim).
     "com/tunelle/ui/theme/AppText.kt",
 )
@@ -143,6 +146,14 @@ sourceSets {
             include("android/**", "org/schabi/newpipe/extractor/utils/JavaScript.java")
             include(sharedFromCore.filter { it.endsWith(".java") })
         }
+    }
+}
+
+// The phone's typefaces, from where the phone keeps them, beside the desktop's own Outfit.
+tasks.processResources {
+    from(rootProject.file("app/src/main/res/font")) {
+        include("geist_variable.ttf", "space_grotesk_variable.ttf")
+        into("font")
     }
 }
 

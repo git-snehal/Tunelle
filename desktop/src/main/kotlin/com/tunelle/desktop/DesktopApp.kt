@@ -61,14 +61,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
-import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.automirrored.outlined.QueueMusic
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Close
@@ -76,9 +73,7 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
@@ -155,17 +150,21 @@ import androidx.compose.ui.focus.focusRequester
 import com.tunelle.ui.PageMotion
 import com.tunelle.ui.components.glass
 import com.tunelle.ui.components.pressable
+import com.tunelle.ui.theme.TunelleIcons
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** The sidebar's pages; an opened album, playlist or artist goes over them. */
 internal enum class Tab(val label: String, val icon: ImageVector, val selectedIcon: ImageVector) {
-    HOME("Home", Icons.Outlined.Home, Icons.Rounded.Home),
-    NEW("Explore", Icons.Rounded.GridView, Icons.Rounded.GridView),
-    SEARCH("Search", Icons.Rounded.Search, Icons.Rounded.Search),
-    LIBRARY("Library", Icons.Outlined.LibraryMusic, Icons.Rounded.LibraryMusic),
+    HOME("Home", TunelleIcons.Home, TunelleIcons.HomeOpen),
+    NEW("Explore", TunelleIcons.Explore, TunelleIcons.ExploreOpen),
+    SEARCH("Search", TunelleIcons.Search, TunelleIcons.SearchOpen),
+    LIBRARY("Library", TunelleIcons.Library, TunelleIcons.LibraryOpen),
     QUEUE("Up next", Icons.AutoMirrored.Outlined.QueueMusic, Icons.AutoMirrored.Rounded.QueueMusic),
-    SETTINGS("Settings", Icons.Outlined.Settings, Icons.Rounded.Settings),
+    SETTINGS("Settings", Icons.Outlined.Settings, Icons.Rounded.Settings);
+
+    /** Its icon, in the solid form when it is the page [open]. */
+    fun iconFor(open: Any?): ImageVector = if (open == this) selectedIcon else icon
 }
 
 /** A playlist made here, opened from the sidebar or Library. */

@@ -63,6 +63,8 @@ import androidx.compose.foundation.horizontalScroll
 import dev.chrisbanes.haze.hazeSource
 import com.tunelle.core.BuildConfig
 import com.tunelle.data.settings.AppSettings
+import com.tunelle.data.settings.AppStyle
+import com.tunelle.data.settings.effective
 import com.tunelle.data.settings.EQ_BANDS_HZ
 import com.tunelle.data.settings.EqPreset
 import com.tunelle.data.subsonic.Subsonic
@@ -352,25 +354,31 @@ private fun ServerSection() {
 private fun AppearanceSection() {
     val theme by AppSettings.theme.collectAsState()
     val ui by AppSettings.ui.collectAsState()
+    // What the chosen style shows; changing one part of it switches to Custom, as on the phone.
+    val look = theme.effective()
     Section("Look") {
+        Choices("Style", AppStyle.entries, theme.style, { it.label }) { v ->
+            AppSettings.updateTheme { if (v == AppStyle.CUSTOM) it.effective().copy(style = v) else it.copy(style = v) }
+        }
+        Text(theme.style.summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Choices("Theme", com.tunelle.data.settings.ThemeMode.entries, theme.mode, { it.label }) { v -> AppSettings.updateTheme { it.copy(mode = v) } }
         Text("Accent", style = MaterialTheme.typography.bodyLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             com.tunelle.data.settings.SEED_COLORS.forEach { c ->
-                val chosen = theme.seedColor == c
+                val chosen = look.seedColor == c
                 Box(
                     Modifier.size(30.dp).clip(CircleShape).background(Color(c))
                         .then(if (chosen) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
-                        .clickable { AppSettings.updateTheme { it.copy(seedColor = c) } },
+                        .clickable { AppSettings.updateLook { it.copy(seedColor = c) } },
                 )
             }
         }
-        Choices("Font", com.tunelle.data.settings.AppFont.entries.filter { it != com.tunelle.data.settings.AppFont.CUSTOM }, theme.font, { it.label }) { v -> AppSettings.updateTheme { it.copy(font = v) } }
+        Choices("Font", com.tunelle.data.settings.AppFont.entries.filter { it != com.tunelle.data.settings.AppFont.CUSTOM }, look.font, { it.label }) { v -> AppSettings.updateLook { it.copy(font = v) } }
         Choices("Text weight", com.tunelle.data.settings.TextWeight.entries, theme.textWeight, { it.label }) { v -> AppSettings.updateTheme { it.copy(textWeight = v) } }
         SwitchRow("Blur effects", "Frosted glass on the player, the bars and the search box, blurring what scrolls under them", !ui.reduceBlur) { on -> AppSettings.updateUi { it.copy(reduceBlur = !on) } }
         if (!ui.reduceBlur) Choices("Glass", com.tunelle.data.settings.GlassStyle.entries.filter { it != com.tunelle.data.settings.GlassStyle.LIQUID }, ui.glassStyle, { it.label }) { v -> AppSettings.updateUi { it.copy(glassStyle = v) } }
         SwitchRow("Smooth motion", "Pages glide in, covers lift under the pointer, rows rise into place", !ui.reduceAnimation) { on -> AppSettings.updateUi { it.copy(reduceAnimation = !on) } }
-        SwitchRow("Colour from the song", "A soft wash of the playing cover's colour behind the pages", theme.colorFromArtwork) { on -> AppSettings.updateTheme { it.copy(colorFromArtwork = on) } }
+        SwitchRow("Colour from the song", "A soft wash of the playing cover's colour behind the pages", look.colorFromArtwork) { on -> AppSettings.updateLook { it.copy(colorFromArtwork = on) } }
         SwitchRow("Artist signatures (beta)", "An artist's handwritten signature over their photo, in place of their name, when there's one", ui.artistSignatures) { on ->
             AppSettings.updateUi { it.copy(artistSignatures = on) }
         }

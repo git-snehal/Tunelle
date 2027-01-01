@@ -35,6 +35,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import com.tunelle.data.settings.AppSettings
 import com.tunelle.data.settings.AppFont
 import com.tunelle.data.settings.ThemeMode
+import com.tunelle.data.settings.TitleFont
+import com.tunelle.data.settings.effective
+import com.tunelle.ui.components.LocalFocusRingColor
+import com.tunelle.ui.theme.LocalDotTitles
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -60,7 +64,12 @@ fun DesktopTheme(artworkSeed: Color? = null, content: @Composable () -> Unit) {
     val scheme = studioScheme(dark)
     val type = rememberType(settings)
     MaterialTheme(colorScheme = scheme, typography = type, shapes = AppShapes) {
-        CompositionLocalProvider(LocalArtworkSeed provides artworkSeed, content = content)
+        CompositionLocalProvider(
+            LocalArtworkSeed provides artworkSeed,
+            LocalDotTitles provides (settings.effective().titleFont == TitleFont.DOT_MATRIX),
+            LocalFocusRingColor provides railAccent(),
+            content = content,
+        )
     }
 }
 
@@ -142,7 +151,7 @@ internal fun studioScheme(dark: Boolean): ColorScheme = if (dark) {
 internal fun PlayerTheme(seed: Color?, content: @Composable () -> Unit) {
     val settings by AppSettings.theme.collectAsState()
     val scheme = rememberDynamicColorScheme(
-        seedColor = seed ?: Color(settings.seedColor),
+        seedColor = seed ?: Color(settings.effective().seedColor),
         isDark = true,
         isAmoled = settings.pureBlack,
         style = PaletteStyle.Vibrant,
@@ -152,13 +161,16 @@ internal fun PlayerTheme(seed: Color?, content: @Composable () -> Unit) {
         colorScheme = if (amoled) scheme.toPureBlack() else scheme.animated(),
         typography = rememberType(settings),
         shapes = AppShapes,
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(LocalDotTitles provides (settings.effective().titleFont == TitleFont.DOT_MATRIX), content = content)
+    }
 }
 
 @Composable
 private fun rememberType(settings: com.tunelle.data.settings.ThemeSettings): Typography {
-    val family = when (settings.font) {
+    val family = when (settings.effective().font) {
+        AppFont.GEIST -> Geist
+        AppFont.SPACE_GROTESK -> SpaceGrotesk
         AppFont.OUTFIT -> Outfit
         AppFont.SERIF -> FontFamily.Serif
         AppFont.MONO -> FontFamily.Monospace
@@ -243,18 +255,22 @@ internal fun rememberArtworkSeed(url: String?): Color? {
     return seed
 }
 
-private val outfitData: ByteArray by lazy {
-    Thread.currentThread().contextClassLoader.getResourceAsStream("font/outfit_variable.ttf")!!.use { it.readBytes() }
+/** One variable font file from the app's resources, instanced at the weights the app uses. */
+private fun variableFont(name: String, file: String, weights: List<Int>): FontFamily {
+    val data = Thread.currentThread().contextClassLoader.getResourceAsStream("font/$file")!!.use { it.readBytes() }
+    return FontFamily(
+        weights.map { w -> Font("$name-$w", data, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w))) },
+    )
 }
 
 /** Outfit, Tunelle's typeface (SIL Open Font License; see third_party/outfit), one variable file. */
-private val Outfit: FontFamily by lazy {
-    FontFamily(
-        listOf(400, 500, 600, 700, 800).map { w ->
-            Font("Outfit-$w", outfitData, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
-        },
-    )
-}
+private val Outfit by lazy { variableFont("Outfit", "outfit_variable.ttf", listOf(400, 500, 600, 700, 800)) }
+
+/** Geist, the Signal look's typeface (SIL Open Font License; see third_party/geist). */
+private val Geist by lazy { variableFont("Geist", "geist_variable.ttf", listOf(400, 500, 600, 700)) }
+
+/** Space Grotesk, the Vivid look's typeface (SIL Open Font License; see third_party/space-grotesk). */
+private val SpaceGrotesk by lazy { variableFont("SpaceGrotesk", "space_grotesk_variable.ttf", listOf(400, 500, 600, 700)) }
 
 private val base = Typography()
 

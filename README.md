@@ -1,9 +1,9 @@
 # Tunelle
 
-A free, open-source music player for Android (with iOS on the way), built on
-YouTube Music. Tunelle talks to YouTube Music directly from your phone: no API
-key, no account required and no server of our own. Sign in only if you want
-your likes and playlists.
+A free, open-source music player for Android, Windows, macOS and Linux (with
+iOS on the way), built on YouTube Music. Tunelle talks to YouTube Music directly
+from your phone or laptop: no API key, no account required and no server of our
+own. Sign in only if you want your likes and playlists.
 
 Built with Kotlin, Jetpack Compose and Media3. Android 8.0 and newer.
 
@@ -38,6 +38,20 @@ Open the folder in Android Studio, or build from the command line:
 
 You need JDK 17 or newer and an Android SDK with platforms 36 and 37,
 NDK `27.2.12479018` and CMake `3.22.1`.
+
+### Laptop app (Windows, macOS, Linux)
+
+The `desktop` module is the laptop app. It shares the YouTube Music client and
+parts of the interface with the phone app, so the Android SDK is needed to build
+it too. Each installer is built on its own system:
+
+```
+./gradlew :desktop:run           # start it
+./gradlew :desktop:test          # its tests
+./gradlew :desktop:packageExe    # Windows installer (or packageMsi)
+./gradlew :desktop:packageDmg    # macOS
+./gradlew :desktop:packageDeb    # Linux (or packageRpm)
+```
 
 ### Releases
 
